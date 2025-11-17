@@ -1,204 +1,183 @@
-# Fleet Preventive Maintenance Dashboard
+# Nexar AI & Data-Powered Services for Fleet Safety & Insurance
 
-A comprehensive fleet management portal based on OBD-II data, inspired by Samsara, Motive, and On.Start platforms. Built with React, Tailwind CSS, and Recharts.
+A comprehensive web portal showcasing Nexar's suite of AI-powered services for fleet management, driver safety, and insurance underwriting.
 
-## Features
+## 🚀 Live Demo
 
-### 🤖 AI Chatbot Assistant (NEW!)
-- **Intelligent Fleet Analysis**: Ask questions about your fleet in natural language
-- **Multi-Provider Support**: Works with Claude (Anthropic), GPT-4 (OpenAI), or Gemini (Google)
-- **Real-Time Context**: Automatically analyzes current fleet data, vehicle metrics, and alerts
-- **Conversation Management**: Create, switch between, and save multiple chat sessions
-- **Smart Insights**: Get actionable recommendations on fuel efficiency, maintenance, costs, and vehicle health
-- **Example Queries**:
-  - "Which vehicles need immediate attention?"
-  - "What's my average fuel efficiency?"
-  - "Show me vehicles with active faults"
-  - "Which vehicle has the lowest health score?"
+Access the portal at: `http://localhost:3000`
 
-📖 **[View Complete Chatbot Guide](CHATBOT_GUIDE.md)**
+## 📊 Services Included
 
-### 📊 Dashboard Tab
-- **Fleet KPIs**: Total vehicles, vehicles idle, maintenance due, fleet health
-- **Fuel Consumption Chart**: Line chart showing fuel consumption over time
-- **Cost per KM Chart**: Bar chart displaying cost per kilometer by vehicle type
-- **Active Alerts Table**: Real-time critical alerts with severity indicators
+### Risk Management (3 Services)
 
-### 🚗 Vehicles Tab
-- Vehicle list with search functionality
-- Fuel level indicators with progress bars
-- Active alerts for each vehicle
-- VIN and vehicle ID display
+1. **Risk Scoring & Driver Behavior Intelligence**
+   - Analyzes telematics and video data to identify risky drivers
+   - Driver risk scores, event-level detail with filters
+   - Interactive US heatmap with 156+ location points
+   - Multi-dimensional risk factor breakdowns
 
-### ⚙️ Operations Tab
-- Real-time OBD-II parameter monitoring
-- Customizable parameter selection (12+ metrics)
-- Live data table with all vehicle telemetry:
-  - Engine RPM, Load %, Throttle %
-  - Vehicle Speed, Battery Voltage
-  - Coolant Temp, IAT, MAP
-  - Fuel Pressure, MAF, Fuel Rate
-  - DEF Level (for diesel vehicles)
+2. **Route & Road Segment Risk Intelligence**
+   - Query any location (state, road, corridor, ZIP code) for instant risk scores
+   - Analyze risk across 8 dimensions (weather, time of day, road type, etc.)
+   - Interactive heatmaps with 100+ data points
+   - Driver-specific route intelligence
+   - API-based insights using Nexar's aggregated dashcam network data
 
-### 🚨 Alerts Tab
-- Alert rule configuration interface
-- Define custom alert rules with:
-  - Parameter selection
-  - Comparator operators (>, <, >=, <=, =)
-  - Threshold values
-  - Severity levels (Low, Medium, High, Critical)
-  - Dwell time settings
-- View currently triggering alerts
-- Enable/disable rules dynamically
+3. **FNOL Detection & Collision Risk**
+   - Detects collision, near-miss, and risky driving events from telematics
+   - Analyzes event risk across multiple dimensions
+   - Assigns collision probability to each driver
+   - Optional video validation
 
-### 🔧 Maintenance Tab
-- Maintenance schedule tracking
-- Task prioritization (High, Medium, Low)
-- Status indicators (Overdue, Upcoming, Completed)
-- Due date tracking
+### Claims (1 Service)
 
-## OBD-II Data Categories
+4. **Collision Reconstruction**
+   - Request-based workflow with video upload
+   - Comprehensive crash timeline and liability analysis
+   - Speed & trajectory modeling
+   - Expandable rows with video player and charts
+   - Track projected vs actual cost saved
 
-The dashboard monitors comprehensive OBD-II parameters organized into:
+### Program (2 Services)
 
-1. **Vehicle Information**: VIN, ECU identification
-2. **Engine Parameters**: RPM, load, throttle, torque, battery voltage
-3. **Engine States**: Ignition status, engine operational modes
-4. **Temperature Sensors**: Coolant, intake air
-5. **Pressure Sensors**: Oil, intake manifold, boost
-6. **Fuel System**: Fuel level, consumption rate, pressure, system status
-7. **Emissions**: Catalyst temperature, O2 sensors
-8. **Environment**: Ambient temperature, barometric pressure
-9. **Diagnostics**: DTCs, MIL status, fault codes
+5. **BADAS Video Intelligence Analysis**
+   - Analyzes dashcam footage for risk scoring and preventability
+   - Expandable video segments (8-second clips)
+   - Multi-dimensional risk analysis
+   - Driver reaction time assessment
 
-## Installation
+6. **Driver Coaching Recommendation Engine**
+   - Identifies risky behavior and problematic drivers
+   - Highlights specific improvement areas
+   - 12-month progress tracking with year-over-year comparison
+   - Session management with detailed form
+   - Event type distribution analysis
 
-### Prerequisites
-- Node.js 16+ and npm
+## 🛠️ Tech Stack
 
-### Setup
+- **React** - UI framework
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Styling
+- **Recharts** - Data visualizations
+- **Leaflet** - Interactive maps
+- **H3-js** - Geospatial indexing
+- **Lucide React** - Icons
 
-1. **Install dependencies**:
+## 📦 Installation
+
 ```bash
+# Clone the repository
+git clone https://github.com/ricmatos/nocamservices.git
+cd nocamservices
+
+# Install dependencies
 npm install
-```
 
-2. **Run the development server**:
-```bash
+# Start development server
 npm run dev
 ```
 
-3. **Open your browser**:
-The app will automatically open at `http://localhost:3000`
+## 🎯 Key Features
 
-### Build for Production
+### Interactive Visualizations
+- **US Heatmaps** with 156+ location data points
+- **Risk dimension filters** (8 types: weather, time, road type, etc.)
+- **Line charts** showing trends and progress
+- **Pie charts** for event distribution
+- **Progress bars** and metrics
+
+### Data Management
+- **Filters** on all tables (Event Type, Driver, Time Range)
+- **Download CSV** functionality across all services
+- **Pagination** on large datasets
+- **Search** and filter capabilities
+
+### Purple Nexar Theme
+- Consistent branding with `#5b4b9d` purple
+- Professional shadows and transitions
+- Responsive design
+- Hover states and interactions
+
+### Smart Features
+- **(?) Help buttons** explaining data sources
+- **Manage Drivers** functionality
+- **Upload Data** panels
+- **Expandable rows** with detailed insights
+- **Video players** with segmented content
+
+## 📁 Project Structure
+
+```
+nocamservices/
+├── src/
+│   ├── components/
+│   │   ├── nexar/              # All Nexar service components
+│   │   │   ├── RiskScoring.jsx
+│   │   │   ├── RouteRisk.jsx
+│   │   │   ├── CollisionDetectionRisk.jsx
+│   │   │   ├── CollisionReconstruction.jsx
+│   │   │   ├── TrainingScoring.jsx
+│   │   │   ├── DriverCoaching.jsx
+│   │   │   └── RiskHeatmap.jsx
+│   │   └── ...
+│   ├── data/
+│   │   └── nexarServicesData.js  # Mock data for all services
+│   ├── App.jsx
+│   └── index.css
+├── public/
+│   ├── v001_segment.mp4          # Video segments for BADAS
+│   ├── v002_segment.mp4
+│   └── ...
+├── icons/
+│   └── services.png
+├── package.json
+├── vite.config.js
+└── tailwind.config.js
+```
+
+## 🎨 Design System
+
+### Colors
+- **Primary Purple**: `#5b4b9d`
+- **Hover Purple**: `#6d5ba7`
+- **Backgrounds**: Purple gradients (`from-purple-50 to-purple-100`)
+- **Borders**: `border-purple-200`, `border-purple-300`
+
+### Typography
+- **Headers**: `text-xl font-bold`
+- **Descriptions**: `text-sm leading-tight`
+- **Tables**: `text-xs uppercase` for headers
+
+## 🔄 Development
 
 ```bash
+# Start dev server
+npm run dev
+
+# Build for production
 npm run build
+
+# Preview production build
 npm run preview
 ```
 
-## Technology Stack
+## 📱 Browser Support
 
-- **React 18**: Modern UI library
-- **Vite**: Fast build tool and dev server
-- **Tailwind CSS**: Utility-first styling
-- **Recharts**: Data visualization library
-- **Lucide React**: Beautiful icon set
-- **AI Integration**: Claude (Anthropic), GPT-4 (OpenAI), or Gemini (Google)
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
 
-## Project Structure
+## 🎯 Use Cases
 
-```
-obd_test/
-├── src/
-│   ├── components/
-│   │   ├── Dashboard.jsx    # Main dashboard with KPIs and charts
-│   │   ├── Vehicles.jsx     # Vehicle list view
-│   │   ├── Alerts.jsx       # Alert configuration
-│   │   └── ChatBot.jsx      # AI chatbot assistant (NEW!)
-│   ├── data/
-│   │   └── dummyData.js     # Mock OBD-II data generator
-│   ├── App.jsx              # Main app component with routing
-│   ├── main.jsx             # App entry point
-│   └── index.css            # Global styles
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-├── README.md
-└── CHATBOT_GUIDE.md         # Complete chatbot documentation
-```
+- **Fleet Managers**: Track driver safety and coaching progress
+- **Insurance Underwriters**: Assess risk using aggregated data
+- **Claims Investigators**: Reconstruct collisions with video evidence
+- **Safety Directors**: Identify improvement areas and measure ROI
 
-## Dummy Data
+## 📧 Contact
 
-The application uses realistic dummy data to simulate:
-- 3 vehicles (VAN-001, TRK-142, CAR-227)
-- Real-time OBD-II parameters
-- Active alerts with severity levels
-- Maintenance schedules
-- Fuel consumption trends
-- Cost analytics
+For questions or demo requests, visit: [Nexar.com](https://nexar.com)
 
-## Alert Severity Levels
+---
 
-- 🔴 **Critical**: Immediate action required (engine faults, oil pressure loss)
-- 🟠 **High**: Schedule maintenance soon (battery low, high temperature)
-- 🟡 **Medium**: Early warning (extended idle, efficiency deviation)
-- ⚪ **Low**: Informational (sensor drift, refuel events)
-
-## Customization
-
-### Adding New OBD Parameters
-Edit `src/data/dummyData.js` to add new vehicle parameters:
-
-```javascript
-export const generateOBDParameters = () => {
-  return [
-    {
-      vehicle: 'VAN-001',
-      // Add new parameters here
-      newParameter: value
-    }
-  ];
-};
-```
-
-### Creating New Alert Rules
-Use the Alerts tab interface or modify `generateAlertRules()` in `dummyData.js`.
-
-### Styling
-The dark theme uses Tailwind CSS custom colors defined in `tailwind.config.js`:
-- `dark-bg`: Main background (#0a0e1a)
-- `dark-card`: Card background (#0f1629)
-- `dark-border`: Border color (#1e293b)
-- `dark-hover`: Hover state (#1a2332)
-
-## Future Enhancements
-
-- ✅ **AI Chatbot Assistant** (Implemented!)
-- Real OBD-II device integration via Bluetooth/WiFi
-- Backend API for data persistence
-- User authentication and fleet management
-- Driver behavior analytics
-- Route optimization
-- Predictive maintenance ML models
-- Enhanced AI features:
-  - Voice input/output for chatbot
-  - Automated report generation via AI
-  - Predictive insights and recommendations
-  - Chart generation from natural language queries
-- Mobile app (React Native)
-- Real-time WebSocket updates
-- PDF report generation
-- Multi-language support
-
-## License
-
-MIT
-
-## Contact
-
-For questions or support, please contact your fleet management team.
-
-
+**Built with Nexar's AI-powered dashcam network data**
