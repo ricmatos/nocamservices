@@ -13,13 +13,13 @@ Access the portal at: `http://localhost:3000`
 1. **Risk Scoring & Driver Behavior Intelligence**
    - Analyzes telematics and video data to identify risky drivers
    - Driver risk scores, event-level detail with filters
-   - Interactive US heatmap with 156+ location points
+   - Interactive US heatmap
    - Multi-dimensional risk factor breakdowns
 
 2. **Route & Road Segment Risk Intelligence**
    - Query any location (state, road, corridor, ZIP code) for instant risk scores
-   - Analyze risk across 8 dimensions (weather, time of day, road type, etc.)
-   - Interactive heatmaps with 100+ data points
+   - Analyze risk across several dimensions (weather, time of day, road type, etc.)
+   - Interactive heatmaps
    - Driver-specific route intelligence
    - API-based insights using Nexar's aggregated dashcam network data
 
@@ -42,7 +42,7 @@ Access the portal at: `http://localhost:3000`
 
 5. **BADAS Video Intelligence Analysis**
    - Analyzes dashcam footage for risk scoring and preventability
-   - Expandable video segments (8-second clips)
+   - Expandable videos
    - Multi-dimensional risk analysis
    - Driver reaction time assessment
 
