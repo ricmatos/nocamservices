@@ -46,8 +46,9 @@ const RiskScoring = () => {
   const eventsPerPage = 20;
 
   // Heatmap filters
-  const [heatmapEventType, setHeatmapEventType] = useState('All Events');
+  const [heatmapEventType, setHeatmapEventType] = useState('All Event Types');
   const [heatmapDriver, setHeatmapDriver] = useState('All Drivers');
+  const [heatmapTimeRange, setHeatmapTimeRange] = useState('All Time');
   
   // Driver leaderboard filters
   const [driverLeaderboardFilters, setDriverLeaderboardFilters] = useState({
@@ -106,7 +107,7 @@ const RiskScoring = () => {
     return data.heatmapData.regions.map(region => {
       let eventCount = region.totalEvents;
       
-      if (heatmapEventType !== 'All Events') {
+      if (heatmapEventType !== 'All Event Types') {
         // Map event type names to data keys
         const typeMapping = {
           'Hard Braking': 'hardBraking',
@@ -124,6 +125,19 @@ const RiskScoring = () => {
         displayEvents: eventCount
       };
     });
+  };
+
+  const downloadHeatmapCSV = () => {
+    const data = getHeatmapData();
+    const headers = ['State', 'City', 'Latitude', 'Longitude', 'Total Events', 'Hard Braking', 'Speeding', 'Harsh Acceleration', 'Sharp Cornering', 'Distraction'];
+    const csvData = data.map(r => [r.state || '', r.city || '', r.lat, r.lng, r.totalEvents || r.events || 0, r.hardBraking || 0, r.speeding || 0, r.harshAcceleration || 0, r.sharpCornering || 0, r.distraction || 0]);
+    const csv = [headers, ...csvData].map(row => row.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `risk-events-heatmap-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
   };
 
   // Download events as CSV
@@ -576,25 +590,46 @@ const RiskScoring = () => {
             <select
               value={heatmapEventType}
               onChange={(e) => setHeatmapEventType(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="px-4 py-2 border border-gray-300 rounded-lg text-sm"
             >
-              <option>All Events</option>
+              <option>All Event Types</option>
               <option>Hard Braking</option>
               <option>Harsh Acceleration</option>
               <option>Speeding</option>
               <option>Sharp Cornering</option>
               <option>Distraction</option>
             </select>
+            
             <select
               value={heatmapDriver}
               onChange={(e) => setHeatmapDriver(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="px-4 py-2 border border-gray-300 rounded-lg text-sm"
             >
               <option>All Drivers</option>
               {drivers.map(d => (
                 <option key={d.id} value={d.name}>{d.name}</option>
               ))}
             </select>
+            
+            <select
+              value={heatmapTimeRange}
+              onChange={(e) => setHeatmapTimeRange(e.target.value)}
+              className="px-4 py-2 border border-gray-300 rounded-lg text-sm"
+            >
+              <option>All Time</option>
+              <option>Last 7 Days</option>
+              <option>Last 30 Days</option>
+              <option>Last 3 Months</option>
+              <option>This Year</option>
+            </select>
+            
+            <button 
+              onClick={downloadHeatmapCSV}
+              className="flex items-center gap-2 px-4 py-2 bg-[#5b4b9d] text-white rounded-lg text-sm font-semibold hover:bg-[#6d5ba7]"
+            >
+              <Download className="w-4 h-4" />
+              Download CSV
+            </button>
           </div>
         </div>
 
